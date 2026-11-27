@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Moss Climbing — move nature</title>
+  <meta name="description" content="Láminas ilustradas y magneseras artesanales. Moss Climbing.">
+  <link rel="icon" href="assets/logo-mc.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <div class="topbar" id="topbar" data-i18n="topbar"></div>
+
+  <header class="header">
+    <div class="header-inner">
+      <button class="menu-btn" aria-label="Menú" onclick="document.body.classList.toggle('nav-open')">
+        <span></span><span></span>
+      </button>
+      <a href="#/" class="logo"><img id="headerLogo" src="assets/logo-mc.png" alt="Moss Climbing"></a>
+      <nav class="nav">
+        <a href="#/laminas" data-i18n="nav_laminas"></a>
+        <a href="#/magneseras" data-i18n="nav_magneseras"></a>
+        <a href="#/como-comprar" data-i18n="nav_como"></a>
+        <a href="#/nosotros" data-i18n="nav_nosotros"></a>
+      </nav>
+      <div class="header-actions">
+        <div class="lang">
+          <button data-lang="es">ES</button><span>/</span><button data-lang="en">EN</button>
+        </div>
+        <button class="cart-btn" onclick="openCart()" aria-label="Carrito">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 7h14l-1.2 12.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8L5 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== INICIO ===== -->
+    <div class="view" data-view="home">
+      <section class="hero">
+        <div class="hero-text">
+          <h1 class="slogan">move <span class="slogan-by">by</span> nature</h1>
+          <p class="hero-sub" data-i18n="hero_sub"></p>
+          <div class="hero-ctas">
+            <a href="#/laminas" class="btn btn-primary" data-i18n="cta_laminas"></a>
+            <a href="#/magneseras" class="btn btn-ghost" data-i18n="cta_magneseras"></a>
+          </div>
+        </div>
+        <div class="photo-credit" id="photoCredit" role="note">
+          <p data-i18n="hero_credit_1"></p>
+          <p class="photo-credit-by" data-i18n="hero_credit_2"></p>
+        </div>
+        <button class="photo-btn" id="photoBtn" aria-expanded="false" aria-controls="photoCredit" onclick="togglePhoto()">
+          <svg class="ic-cam" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l1.6-2.2h6.8L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.6"/></svg>
+          <svg class="ic-close" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </section>
+
+      <section class="tiles">
+        <a href="#/laminas" class="tile tile-sage tile-media">
+          <img class="tile-bg" src="assets/fotos/atardecer.jpg" alt="" loading="lazy">
+          <span class="tile-label" data-i18n="nav_laminas"></span>
+          <span class="tile-link" data-i18n="ver_todo"></span>
+        </a>
+        <a href="#/magneseras" class="tile tile-orange tile-media">
+          <video class="tile-bg" src="assets/fotos/magnesera-boulder.mp4" poster="assets/fotos/magnesera-boulder-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
+          <span class="tile-label" data-i18n="nav_magneseras"></span>
+          <span class="tile-link" data-i18n="ver_todo"></span>
+        </a>
+      </section>
+
+      <section class="shop">
+        <div class="section-head"><h2 data-i18n="destacados"></h2></div>
+        <div class="grid" data-category="all"></div>
+      </section>
+    </div>
+
+    <!-- ===== LÁMINAS ===== -->
+    <div class="view" data-view="laminas">
+      <header class="page-head page-sage">
+        <p class="page-slogan">move by nature</p>
+        <h1 data-i18n="nav_laminas"></h1>
+        <p data-i18n="laminas_intro"></p>
+      </header>
+      <section class="shop"><div class="grid" data-category="laminas"></div></section>
+    </div>
+
+    <!-- ===== MAGNESERAS ===== -->
+    <div class="view" data-view="magneseras">
+      <header class="page-head page-orange">
+        <p class="page-slogan">move by nature</p>
+        <h1 data-i18n="nav_magneseras"></h1>
+        <p data-i18n="magneseras_intro"></p>
+      </header>
+      <section class="shop"><div class="grid" data-category="magneseras"></div></section>
+    </div>
+
+    <!-- ===== CÓMO COMPRAR ===== -->
+    <div class="view" data-view="como-comprar">
+      <header class="page-head page-ink">
+        <p class="page-slogan">move by nature</p>
+        <h1 data-i18n="nav_como"></h1>
+      </header>
+      <section class="how">
+        <ol class="steps">
+          <li><span class="step-n">01</span><h3 data-i18n="step1_t"></h3><p data-i18n="step1_d"></p></li>
+          <li><span class="step-n">02</span><h3 data-i18n="step2_t"></h3><p data-i18n="step2_d"></p></li>
+          <li><span class="step-n">03</span><h3 data-i18n="step3_t"></h3><p data-i18n="step3_d"></p></li>
+        </ol>
+      </section>
+    </div>
+
+    <!-- ===== NOSOTROS ===== -->
+    <div class="view" data-view="nosotros">
+      <section class="about">
+        <div class="about-text">
+          <p class="page-slogan">move by nature</p>
+          <h1 data-i18n="nav_nosotros"></h1>
+          <p class="placeholder-text" data-i18n="about_body"></p>
+        </div>
+        <div class="about-img"><img src="assets/fotos/atardecer.jpg" alt="" loading="lazy"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <img src="assets/logo-mc.png" alt="Moss Climbing" class="footer-logo">
+      <div class="footer-cols">
+        <div>
+          <h4 data-i18n="f_tienda"></h4>
+          <a href="#/laminas" data-i18n="nav_laminas"></a>
+          <a href="#/magneseras" data-i18n="nav_magneseras"></a>
+        </div>
+        <div>
+          <h4 data-i18n="f_ayuda"></h4>
+          <a href="#/como-comprar" data-i18n="nav_como"></a>
+          <a id="footerEmail" href="#"></a>
+          <a id="footerInsta" href="#" target="_blank" rel="noopener">Instagram</a>
+        </div>
+        <div>
+          <h4 data-i18n="f_legal"></h4>
+          <a href="#" data-i18n="f_aviso"></a>
+          <a href="#" data-i18n="f_privacidad"></a>
+          <a href="#" data-i18n="f_condiciones"></a>
+        </div>
+      </div>
+    </div>
+    <p class="footer-bottom">© <span id="year"></span> Moss Climbing</p>
+  </footer>
+
+  <!-- MODAL PRODUCTO -->
+  <div class="overlay" id="overlay" onclick="closeAll()"></div>
+
+  <div class="modal" id="productModal" role="dialog" aria-modal="true">
+    <button class="close" onclick="closeAll()" aria-label="Cerrar">×</button>
+    <div class="modal-body" id="productBody"></div>
+  </div>
+
+  <!-- CARRITO -->
+  <aside class="drawer" id="cartDrawer" aria-label="Carrito">
+    <div class="drawer-head">
+      <h3 data-i18n="carrito"></h3>
+      <button class="close" onclick="closeAll()" aria-label="Cerrar">×</button>
+    </div>
+    <div class="drawer-items" id="cartItems"></div>
+    <div class="drawer-foot">
+      <div class="row"><span data-i18n="subtotal"></span><strong id="cartSubtotal"></strong></div>
+      <div class="row muted"><span data-i18n="envio"></span><span id="cartShipping"></span></div>
+      <button class="btn btn-primary btn-block" id="checkoutBtn" onclick="openCheckout()" data-i18n="tramitar"></button>
+    </div>
+  </aside>
+
+  <!-- CHECKOUT -->
+  <div class="modal modal-wide" id="checkoutModal" role="dialog" aria-modal="true">
+    <button class="close" onclick="closeAll()" aria-label="Cerrar">×</button>
+    <div class="modal-body" id="checkoutBody"></div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
